@@ -2,8 +2,8 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    - cron: "0 7 */3 * *"   # la 3 zile, ora 07:00 UTC
-  workflow_dispatch:         # permite rularea manuală din tab-ul Actions
+    - cron: "0 7 */3 * *"
+  workflow_dispatch:
 
 jobs:
   ping:
@@ -13,7 +13,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-       run: |
+        run: |
           code=$(curl -s -o response.txt -w "%{http_code}" \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
