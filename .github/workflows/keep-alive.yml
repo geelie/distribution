@@ -13,10 +13,12 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-        run: |
-          curl --fail --silent --show-error \
+       run: |
+          code=$(curl -s -o response.txt -w "%{http_code}" \
             -H "apikey: $SUPABASE_ANON_KEY" \
             -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            "$SUPABASE_URL/rest/v1/produse?select=id&limit=1"
+            "$SUPABASE_URL/rest/v1/produse?select=id&limit=1")
+          echo "HTTP $code"
+          cat response.txt
           echo
-          echo "Ping OK: $(date -u)"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then exit 1; fi
